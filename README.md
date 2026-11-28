@@ -108,6 +108,7 @@ Entrada: e7 e5  (Movimento do adversário)
 
 ### Regras Implementadas
 - ✅ Movimento básico de peças
+- ✅ Movimento duplo de peões apenas a partir da linha inicial, com casa intermediária e destino livres
 - ✅ Validação de movimentos legais
 - ✅ Detecção de Check e Checkmate
 - ✅ Castling (Roque)
@@ -218,5 +219,5 @@ Para dúvidas ou problemas:
 
 ---
 
-**Última atualização:** Janeiro de 2026  
+**Última atualização:** Novembro de 2026  
 **Status:** ✅ Completo e Pronto para Uso
