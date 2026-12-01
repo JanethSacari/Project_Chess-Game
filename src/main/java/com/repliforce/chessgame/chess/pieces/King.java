@@ -30,6 +30,25 @@ public class King extends ChessPiece {
         return piece != null && piece instanceof Rook && piece.getColor() == getColor() && piece.getMoveCount() == 0;
     }
 
+    private boolean isPositionAttacked(Position position) {
+        for (int row = 0; row < getBoard().getRows(); row++) {
+            for (int column = 0; column < getBoard().getColumns(); column++) {
+                ChessPiece piece = (ChessPiece) getBoard().selectedPiece(row, column);
+                if (piece != null && piece.getColor() != getColor()) {
+                    if (piece instanceof King) {
+                        if (Math.abs(row - position.getRow()) <= 1
+                                && Math.abs(column - position.getColumn()) <= 1) {
+                            return true;
+                        }
+                    } else if (piece.possibleMoves()[position.getRow()][position.getColumn()]) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     @Override
     public boolean[][] possibleMoves() {
         boolean[][] moves = new boolean[getBoard().getRows()][getBoard().getColumns()];
@@ -76,13 +95,16 @@ public class King extends ChessPiece {
         }
 
         // Special move Castling
-        if (getMoveCount() == 0 && !chessMatch.getCheck()) {
+        if (getMoveCount() == 0 && !chessMatch.getCheck() && !isPositionAttacked(position)) {
             //King Side Rook
             Position posT1 = new Position(position.getRow(), position.getColumn() + 3);
             if (testRookCastling(posT1)) {
                 Position pos1 = new Position(position.getRow(), position.getColumn() + 1);
                 Position pos2 = new Position(position.getRow(), position.getColumn() + 2);
-                if (getBoard().selectedPiece(pos1) == null && getBoard().selectedPiece(pos2) == null) {
+                if (getBoard().selectedPiece(pos1) == null
+                        && getBoard().selectedPiece(pos2) == null
+                        && !isPositionAttacked(pos1)
+                        && !isPositionAttacked(pos2)) {
                     moves[position.getRow()][position.getColumn() + 2] = true;
                 }
             }
@@ -92,7 +114,11 @@ public class King extends ChessPiece {
                 Position pos1 = new Position(position.getRow(), position.getColumn() - 1);
                 Position pos2 = new Position(position.getRow(), position.getColumn() - 2);
                 Position pos3 = new Position(position.getRow(), position.getColumn() - 3);
-                if (getBoard().selectedPiece(pos1) == null && getBoard().selectedPiece(pos2) == null && getBoard().selectedPiece(pos3) == null) {
+                if (getBoard().selectedPiece(pos1) == null
+                        && getBoard().selectedPiece(pos2) == null
+                        && getBoard().selectedPiece(pos3) == null
+                        && !isPositionAttacked(pos1)
+                        && !isPositionAttacked(pos2)) {
                     moves[position.getRow()][position.getColumn() - 2] = true;
                 }
             }
