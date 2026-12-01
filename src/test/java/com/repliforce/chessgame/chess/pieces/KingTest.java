@@ -132,6 +132,34 @@ class KingTest {
     }
 
     @Test
+    void cannotCastleKingsideThroughAttackedSquare() {
+        Board board = new Board(8, 8);
+        ChessMatch chessMatch = new ChessMatch();
+        King king = new King(board, Color.WHITE, chessMatch);
+        board.placePiece(king, new Position(7, 4));
+        board.placePiece(new Rook(board, Color.WHITE), new Position(7, 7));
+        board.placePiece(new Bishop(board, Color.BLACK), new Position(6, 6));
+
+        boolean[][] possibleMoves = king.possibleMoves();
+
+        assertFalse(possibleMoves[7][6]);
+    }
+
+    @Test
+    void cannotCastleQueensideThroughAttackedSquare() {
+        Board board = new Board(8, 8);
+        ChessMatch chessMatch = new ChessMatch();
+        King king = new King(board, Color.WHITE, chessMatch);
+        board.placePiece(king, new Position(7, 4));
+        board.placePiece(new Rook(board, Color.WHITE), new Position(7, 0));
+        board.placePiece(new Bishop(board, Color.BLACK), new Position(6, 1));
+
+        boolean[][] possibleMoves = king.possibleMoves();
+
+        assertFalse(possibleMoves[7][2]);
+    }
+
+    @Test
     void toStringReturnsCorrectRepresentation() {
         Board board = new Board(8, 8);
         ChessMatch chessMatch = new ChessMatch();
