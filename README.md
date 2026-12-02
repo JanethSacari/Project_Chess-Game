@@ -111,7 +111,7 @@ Input: e7 e5  (Opponent move)
 - ✅ Double pawn movement only from the starting row, with an empty intermediate square and destination
 - ✅ Legal move validation
 - ✅ Check and checkmate detection
-- ✅ Castling
+- ✅ Castling, blocked when the king is in check or crosses/lands on an attacked square
 - ✅ En passant
 - ✅ Pawn promotion
 
