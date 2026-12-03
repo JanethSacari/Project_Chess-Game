@@ -29,7 +29,7 @@ public class ChessGameController {
     }
 
     private void handleSquareClick(int row, int column) {
-        if (chessMatch.getCheckMate()) {
+        if (chessMatch.getCheckMate() || chessMatch.getStalemate()) {
             return;
         }
 
@@ -107,6 +107,9 @@ public class ChessGameController {
     private String formatStatus() {
         if (chessMatch.getCheckMate()) {
             return "Xeque-mate! Vencedor: " + playerName(chessMatch.getCurrentPlayer());
+        }
+        if (chessMatch.getStalemate()) {
+            return "Afogamento! Empate - " + playerName(chessMatch.getCurrentPlayer()) + " não tem jogadas legais";
         }
         String status = "Turno " + chessMatch.getTurn() + " | Vez das " + playerName(chessMatch.getCurrentPlayer());
         return chessMatch.getCheck() ? status + " | XEQUE!" : status;
