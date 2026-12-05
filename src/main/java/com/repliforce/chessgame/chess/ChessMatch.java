@@ -16,6 +16,7 @@ public class ChessMatch {
     private Board board;
     private boolean check;
     private boolean checkMate;
+    private boolean stalemate;
     private ChessPiece enPassantVulnerable;
     private ChessPiece promoted;
 
@@ -44,6 +45,10 @@ public class ChessMatch {
 
     public boolean getCheckMate() {
         return checkMate;
+    }
+
+    public boolean getStalemate() {
+        return stalemate;
     }
 
     public ChessPiece getPromoted() {
@@ -93,10 +98,17 @@ public class ChessMatch {
         }
 
         check = (testCheck(opponent(currentPlayer))) ? true : false;
-        if (testCheckMate(opponent(currentPlayer))) {
-            checkMate = true;
-        }
-        else {
+        Color opponent = opponent(currentPlayer);
+        if (testCheck(opponent)) {
+            if (testNoLegalMoves(opponent)) {
+                checkMate = true;
+            } else {
+                nextTurn();
+            }
+        } else if (testNoLegalMoves(opponent)) {
+            stalemate = true;
+            nextTurn();
+        } else {
             nextTurn();
         }
         // Specialmove en passant
@@ -271,22 +283,21 @@ public class ChessMatch {
         return false;
     }
 
-    private boolean testCheckMate(Color color) {
-        if (!testCheck(color)) {
-            return false;
-        }
-        List<Piece> pieces = piecesOnTheBoard.stream().filter(x -> ((ChessPiece)x).getColor() == color).collect(Collectors.toList());
+    private boolean testNoLegalMoves(Color color) {
+        List<Piece> pieces = piecesOnTheBoard.stream()
+                .filter(piece -> ((ChessPiece) piece).getColor() == color)
+                .collect(Collectors.toList());
         for (Piece piece : pieces) {
             boolean[][] moves = piece.possibleMoves();
-            for (int i=0; i<board.getRows(); i++) {
-                for (int j=0; j<board.getColumns(); j++) {
+            for (int i = 0; i < board.getRows(); i++) {
+                for (int j = 0; j < board.getColumns(); j++) {
                     if (moves[i][j]) {
-                        Position source = ((ChessPiece)piece).getChessPosition().toPosition();
+                        Position source = ((ChessPiece) piece).getChessPosition().toPosition();
                         Position target = new Position(i, j);
-                        Piece capturedPiece = makeMove(source,  target);
-                        boolean testCheck = testCheck(color);
+                        Piece capturedPiece = makeMove(source, target);
+                        boolean leavesKingInCheck = testCheck(color);
                         undoMove(source, target, capturedPiece);
-                        if (!testCheck) {
+                        if (!leavesKingInCheck) {
                             return false;
                         }
                     }
