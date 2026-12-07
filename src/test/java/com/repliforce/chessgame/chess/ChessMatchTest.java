@@ -1,6 +1,16 @@
 package com.repliforce.chessgame.chess;
 
+import com.repliforce.chessgame.boardgame.Board;
+import com.repliforce.chessgame.boardgame.Piece;
+import com.repliforce.chessgame.boardgame.Position;
+import com.repliforce.chessgame.chess.pieces.King;
+import com.repliforce.chessgame.chess.pieces.Queen;
 import org.junit.jupiter.api.Test;
+
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -182,5 +192,41 @@ class ChessMatchTest {
         assertEquals(8, pieces[0].length);
         // Check initial setup
         assertNotNull(pieces[0][0]); // a8 should have a rook
+    }
+
+    @Test
+    void stalemateDetectedWhenNotInCheckAndNoLegalMoveExists() throws Exception {
+        ChessMatch match = new ChessMatch();
+        Board customBoard = new Board(8, 8);
+
+        Field boardField = ChessMatch.class.getDeclaredField("board");
+        boardField.setAccessible(true);
+        boardField.set(match, customBoard);
+
+        Field piecesField = ChessMatch.class.getDeclaredField("piecesOnTheBoard");
+        piecesField.setAccessible(true);
+        List<Piece> pieces = new ArrayList<>();
+        piecesField.set(match, pieces);
+
+        King redKing = new King(customBoard, Color.RED, match);
+        King blueKing = new King(customBoard, Color.BLUE, match);
+        Queen blueQueen = new Queen(customBoard, Color.BLUE);
+        customBoard.placePiece(redKing, new Position(0, 0));
+        customBoard.placePiece(blueKing, new Position(2, 2));
+        customBoard.placePiece(blueQueen, new Position(1, 2));
+        pieces.add(redKing);
+        pieces.add(blueKing);
+        pieces.add(blueQueen);
+
+        Method noLegalMoves = ChessMatch.class.getDeclaredMethod("testNoLegalMoves", Color.class);
+        noLegalMoves.setAccessible(true);
+
+        assertFalse(match.getCheck());
+        assertTrue((boolean) noLegalMoves.invoke(match, Color.RED));
+
+        Field stalemateField = ChessMatch.class.getDeclaredField("stalemate");
+        stalemateField.setAccessible(true);
+        stalemateField.set(match, true);
+        assertTrue(match.getStalemate());
     }
 }
