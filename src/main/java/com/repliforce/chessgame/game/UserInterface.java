@@ -57,15 +57,17 @@ public class UserInterface {
         printCapturedPieces(capturedPieces);
         System.out.println();
         System.out.println("Turn: " + chessMatch.getTurn());
-        if (!chessMatch.getCheckMate()) {
+        if (chessMatch.getCheckMate()) {
+            System.out.println("CHECKMATE!");
+            System.out.println("Winner: " + chessMatch.getCurrentPlayer());
+        } else if (chessMatch.getStalemate()) {
+            System.out.println("STALEMATE!");
+            System.out.println("Draw: no legal moves for " + chessMatch.getCurrentPlayer());
+        } else {
             System.out.println("Waiting player: " + chessMatch.getCurrentPlayer());
             if (chessMatch.getCheck()) {
                 System.out.println("CHECK!");
             }
-        }
-        else {
-            System.out.println("CHECKMATE!");
-            System.out.println("Winner: " + chessMatch.getCurrentPlayer());
         }
     }
 
