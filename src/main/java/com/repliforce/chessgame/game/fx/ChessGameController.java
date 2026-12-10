@@ -29,7 +29,7 @@ public class ChessGameController {
     }
 
     private void handleSquareClick(int row, int column) {
-        if (chessMatch.getCheckMate() || chessMatch.getStalemate()) {
+        if (chessMatch.getCheckMate() || chessMatch.getStalemate() || chessMatch.getRepetition()) {
             return;
         }
 
@@ -110,6 +110,9 @@ public class ChessGameController {
         }
         if (chessMatch.getStalemate()) {
             return "Afogamento! Empate - " + playerName(chessMatch.getCurrentPlayer()) + " não tem jogadas legais";
+        }
+        if (chessMatch.getRepetition()) {
+            return "Empate por repetição! A posição ocorreu três vezes";
         }
         String status = "Turno " + chessMatch.getTurn() + " | Vez das " + playerName(chessMatch.getCurrentPlayer());
         return chessMatch.getCheck() ? status + " | XEQUE!" : status;
