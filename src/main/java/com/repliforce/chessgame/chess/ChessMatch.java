@@ -6,7 +6,9 @@ import com.repliforce.chessgame.boardgame.Position;
 import com.repliforce.chessgame.chess.pieces.*;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class ChessMatch {
@@ -17,7 +19,9 @@ public class ChessMatch {
     private boolean check;
     private boolean checkMate;
     private boolean stalemate;
+    private boolean repetition;
     private ChessPiece enPassantVulnerable;
+    private final Map<String, Integer> positionCounts = new HashMap<>();
     private ChessPiece promoted;
 
     private List<Piece> piecesOnTheBoard = new ArrayList<>();
@@ -29,6 +33,7 @@ public class ChessMatch {
         currentPlayer = Color.BLUE;
         check = false;
         initialSetup();
+        registerPosition();
     }
 
     public int getTurn() {
@@ -49,6 +54,10 @@ public class ChessMatch {
 
     public boolean getStalemate() {
         return stalemate;
+    }
+
+    public boolean getRepetition() {
+        return repetition;
     }
 
     public ChessPiece getPromoted() {
@@ -117,6 +126,8 @@ public class ChessMatch {
         } else {
             enPassantVulnerable = null;
         }
+
+        registerPosition();
         return (ChessPiece) capturedPiece;
     }
 
@@ -190,6 +201,32 @@ public class ChessMatch {
         }
 
         return capturedPiece;
+    }
+
+    private void registerPosition() {
+        StringBuilder positionKey = new StringBuilder();
+        positionKey.append(currentPlayer).append('|');
+        for (Piece piece : piecesOnTheBoard) {
+            ChessPiece chessPiece = (ChessPiece) piece;
+            Position position = chessPiece.getChessPosition().toPosition();
+            positionKey.append(chessPiece.getColor()).append(':')
+                    .append(chessPiece.getClass().getSimpleName()).append(':')
+                    .append(position.getRow()).append(':')
+                    .append(position.getColumn()).append(':')
+                    .append(chessPiece instanceof King || chessPiece instanceof Rook
+                            ? chessPiece.getMoveCount() : 0).append('|');
+        }
+        if (enPassantVulnerable != null) {
+            Position position = enPassantVulnerable.getChessPosition().toPosition();
+            positionKey.append("EP:").append(position.getRow()).append(':')
+                    .append(position.getColumn()).append('|');
+        }
+
+        String key = positionKey.toString();
+        int count = positionCounts.merge(key, 1, Integer::sum);
+        if (count >= 3) {
+            repetition = true;
+        }
     }
 
     private void undoMove(Position source, Position target, Piece capturedPiece) {
