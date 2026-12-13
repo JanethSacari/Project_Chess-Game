@@ -63,6 +63,9 @@ public class UserInterface {
         } else if (chessMatch.getStalemate()) {
             System.out.println("STALEMATE!");
             System.out.println("Draw: no legal moves for " + chessMatch.getCurrentPlayer());
+        } else if (chessMatch.getRepetition()) {
+            System.out.println("DRAW BY REPETITION!");
+            System.out.println("The same position occurred three times.");
         } else {
             System.out.println("Waiting player: " + chessMatch.getCurrentPlayer());
             if (chessMatch.getCheck()) {
