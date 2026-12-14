@@ -184,6 +184,20 @@ class ChessMatchTest {
 
 
     @Test
+    void repetitionDrawIsDetectedAfterSamePositionOccursThreeTimes() {
+        ChessMatch match = new ChessMatch();
+
+        for (int cycle = 0; cycle < 2; cycle++) {
+            match.performChessMove(new ChessPosition('g', 1), new ChessPosition('f', 3));
+            match.performChessMove(new ChessPosition('g', 8), new ChessPosition('f', 6));
+            match.performChessMove(new ChessPosition('f', 3), new ChessPosition('g', 1));
+            match.performChessMove(new ChessPosition('f', 6), new ChessPosition('g', 8));
+        }
+
+        assertTrue(match.getRepetition());
+    }
+
+    @Test
     void testGetPieces() {
         ChessMatch match = new ChessMatch();
         ChessPiece[][] pieces = match.getPieces();
