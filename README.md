@@ -112,6 +112,7 @@ Input: e7 e5  (Opponent move)
 - ✅ Legal move validation
 - ✅ Check and checkmate detection
 - ✅ Stalemate detection and draw handling
+- ✅ Threefold repetition detection and draw handling
 - ✅ Castling, blocked when the king is in check or crosses/lands on an attacked square
 - ✅ En passant
 - ✅ Pawn promotion
