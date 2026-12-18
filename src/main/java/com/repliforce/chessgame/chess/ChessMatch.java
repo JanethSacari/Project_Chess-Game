@@ -20,6 +20,7 @@ public class ChessMatch {
     private boolean checkMate;
     private boolean stalemate;
     private boolean repetition;
+    private boolean insufficientMaterial;
     private ChessPiece enPassantVulnerable;
     private final Map<String, Integer> positionCounts = new HashMap<>();
     private ChessPiece promoted;
@@ -58,6 +59,10 @@ public class ChessMatch {
 
     public boolean getRepetition() {
         return repetition;
+    }
+
+    public boolean getInsufficientMaterial() {
+        return insufficientMaterial;
     }
 
     public ChessPiece getPromoted() {
@@ -128,6 +133,9 @@ public class ChessMatch {
         }
 
         registerPosition();
+        if (testInsufficientMaterial()) {
+            insufficientMaterial = true;
+        }
         return (ChessPiece) capturedPiece;
     }
 
@@ -201,6 +209,37 @@ public class ChessMatch {
         }
 
         return capturedPiece;
+    }
+
+    private boolean testInsufficientMaterial() {
+        int minorPieces = 0;
+        Integer bishopSquareColor = null;
+
+        for (Piece piece : piecesOnTheBoard) {
+            ChessPiece chessPiece = (ChessPiece) piece;
+            if (chessPiece instanceof Pawn
+                    || chessPiece instanceof Rook
+                    || chessPiece instanceof Queen) {
+                return false;
+            }
+            if (chessPiece instanceof Knight) {
+                minorPieces++;
+            } else if (chessPiece instanceof Bishop) {
+                minorPieces++;
+                Position position = chessPiece.getChessPosition().toPosition();
+                int squareColor = (position.getRow() + position.getColumn()) % 2;
+                if (bishopSquareColor == null) {
+                    bishopSquareColor = squareColor;
+                } else if (!bishopSquareColor.equals(squareColor)) {
+                    return false;
+                }
+            }
+        }
+
+        return minorPieces <= 1
+                || (minorPieces > 1 && bishopSquareColor != null
+                && piecesOnTheBoard.stream().allMatch(piece ->
+                piece instanceof King || piece instanceof Bishop));
     }
 
     private void registerPosition() {
