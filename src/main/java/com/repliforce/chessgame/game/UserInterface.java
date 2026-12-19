@@ -66,6 +66,9 @@ public class UserInterface {
         } else if (chessMatch.getRepetition()) {
             System.out.println("DRAW BY REPETITION!");
             System.out.println("The same position occurred three times.");
+        } else if (chessMatch.getInsufficientMaterial()) {
+            System.out.println("DRAW BY INSUFFICIENT MATERIAL!");
+            System.out.println("Neither side has enough material to checkmate.");
         } else {
             System.out.println("Waiting player: " + chessMatch.getCurrentPlayer());
             if (chessMatch.getCheck()) {
