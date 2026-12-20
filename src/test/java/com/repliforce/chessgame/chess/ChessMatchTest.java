@@ -3,6 +3,7 @@ package com.repliforce.chessgame.chess;
 import com.repliforce.chessgame.boardgame.Board;
 import com.repliforce.chessgame.boardgame.Piece;
 import com.repliforce.chessgame.boardgame.Position;
+import com.repliforce.chessgame.chess.pieces.Bishop;
 import com.repliforce.chessgame.chess.pieces.King;
 import com.repliforce.chessgame.chess.pieces.Queen;
 import org.junit.jupiter.api.Test;
@@ -195,6 +196,59 @@ class ChessMatchTest {
         }
 
         assertTrue(match.getRepetition());
+    }
+
+    @Test
+    void insufficientMaterialIsDetectedForKingsAndSameColorBishops() throws Exception {
+        ChessMatch match = new ChessMatch();
+        Board customBoard = new Board(8, 8);
+
+        Field boardField = ChessMatch.class.getDeclaredField("board");
+        boardField.setAccessible(true);
+        boardField.set(match, customBoard);
+
+        Field piecesField = ChessMatch.class.getDeclaredField("piecesOnTheBoard");
+        piecesField.setAccessible(true);
+        List<Piece> pieces = new ArrayList<>();
+        piecesField.set(match, pieces);
+
+        King blueKing = new King(customBoard, Color.BLUE, match);
+        King redKing = new King(customBoard, Color.RED, match);
+        Bishop blueBishop = new Bishop(customBoard, Color.BLUE);
+        Bishop redBishop = new Bishop(customBoard, Color.RED);
+        customBoard.placePiece(blueKing, new Position(7, 4));
+        customBoard.placePiece(redKing, new Position(0, 4));
+        customBoard.placePiece(blueBishop, new Position(6, 3));
+        customBoard.placePiece(redBishop, new Position(1, 5));
+        pieces.add(blueKing);
+        pieces.add(redKing);
+        pieces.add(blueBishop);
+        pieces.add(redBishop);
+
+        Method insufficientMaterial = ChessMatch.class.getDeclaredMethod("testInsufficientMaterial");
+        insufficientMaterial.setAccessible(true);
+
+        assertFalse((boolean) insufficientMaterial.invoke(match),
+                "Bishops on opposite-colored squares should not be insufficient material.");
+
+        pieces.clear();
+        customBoard = new Board(8, 8);
+        boardField.set(match, customBoard);
+        blueKing = new King(customBoard, Color.BLUE, match);
+        redKing = new King(customBoard, Color.RED, match);
+        blueBishop = new Bishop(customBoard, Color.BLUE);
+        redBishop = new Bishop(customBoard, Color.RED);
+        customBoard.placePiece(blueKing, new Position(7, 4));
+        customBoard.placePiece(redKing, new Position(0, 4));
+        customBoard.placePiece(blueBishop, new Position(6, 3));
+        customBoard.placePiece(redBishop, new Position(1, 4));
+        pieces.add(blueKing);
+        pieces.add(redKing);
+        pieces.add(blueBishop);
+        pieces.add(redBishop);
+
+        assertTrue((boolean) insufficientMaterial.invoke(match),
+                "Kings and bishops restricted to the same-colored squares are insufficient material.");
     }
 
     @Test
