@@ -30,7 +30,8 @@ public class ChessGameController {
 
     private void handleSquareClick(int row, int column) {
         if (chessMatch.getCheckMate() || chessMatch.getStalemate()
-                || chessMatch.getRepetition() || chessMatch.getInsufficientMaterial()) {
+                || chessMatch.getRepetition() || chessMatch.getInsufficientMaterial()
+                || chessMatch.getFiftyMoveRule()) {
             return;
         }
 
@@ -117,6 +118,9 @@ public class ChessGameController {
         }
         if (chessMatch.getInsufficientMaterial()) {
             return "Empate por material insuficiente";
+        }
+        if (chessMatch.getFiftyMoveRule()) {
+            return "Empate pela regra dos 50 movimentos";
         }
         String status = "Turno " + chessMatch.getTurn() + " | Vez das " + playerName(chessMatch.getCurrentPlayer());
         return chessMatch.getCheck() ? status + " | XEQUE!" : status;
