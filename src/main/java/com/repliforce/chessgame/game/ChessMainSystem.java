@@ -19,7 +19,8 @@ public class ChessMainSystem {
         List<ChessPiece> capturedPieces = new ArrayList<>();
 
         while (!chessMatch.getCheckMate() && !chessMatch.getStalemate()
-                && !chessMatch.getRepetition() && !chessMatch.getInsufficientMaterial()) {
+                && !chessMatch.getRepetition() && !chessMatch.getInsufficientMaterial()
+                && !chessMatch.getFiftyMoveRule()) {
             try {
                 UserInterface.clearScreen();
                 UserInterface.printMatch(chessMatch, capturedPieces);
