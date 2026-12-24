@@ -21,6 +21,8 @@ public class ChessMatch {
     private boolean stalemate;
     private boolean repetition;
     private boolean insufficientMaterial;
+    private boolean fiftyMoveRule;
+    private int halfmoveClock;
     private ChessPiece enPassantVulnerable;
     private final Map<String, Integer> positionCounts = new HashMap<>();
     private ChessPiece promoted;
@@ -63,6 +65,10 @@ public class ChessMatch {
 
     public boolean getInsufficientMaterial() {
         return insufficientMaterial;
+    }
+
+    public boolean getFiftyMoveRule() {
+        return fiftyMoveRule;
     }
 
     public ChessPiece getPromoted() {
@@ -135,6 +141,11 @@ public class ChessMatch {
         registerPosition();
         if (testInsufficientMaterial()) {
             insufficientMaterial = true;
+        }
+        halfmoveClock = movedPiece instanceof Pawn || capturedPiece != null
+                ? 0 : halfmoveClock + 1;
+        if (halfmoveClock >= 100 && !checkMate) {
+            fiftyMoveRule = true;
         }
         return (ChessPiece) capturedPiece;
     }
