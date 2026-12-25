@@ -69,6 +69,9 @@ public class UserInterface {
         } else if (chessMatch.getInsufficientMaterial()) {
             System.out.println("DRAW BY INSUFFICIENT MATERIAL!");
             System.out.println("Neither side has enough material to checkmate.");
+        } else if (chessMatch.getFiftyMoveRule()) {
+            System.out.println("DRAW BY THE 50-MOVE RULE!");
+            System.out.println("100 half-moves without a pawn move or capture.");
         } else {
             System.out.println("Waiting player: " + chessMatch.getCurrentPlayer());
             if (chessMatch.getCheck()) {
