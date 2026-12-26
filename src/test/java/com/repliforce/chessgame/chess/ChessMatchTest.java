@@ -199,6 +199,39 @@ class ChessMatchTest {
     }
 
     @Test
+    void fiftyMoveRuleIsDetectedAfterOneHundredQuietHalfMoves() throws Exception {
+        ChessMatch match = new ChessMatch();
+        Field halfmoveClock = ChessMatch.class.getDeclaredField("halfmoveClock");
+        halfmoveClock.setAccessible(true);
+        halfmoveClock.setInt(match, 99);
+
+        match.performChessMove(new ChessPosition('b', 1), new ChessPosition('c', 3));
+
+        assertTrue(match.getFiftyMoveRule());
+    }
+
+    @Test
+    void fiftyMoveClockResetsAfterPawnMoveOrCapture() throws Exception {
+        ChessMatch pawnMoveMatch = new ChessMatch();
+        Field halfmoveClock = ChessMatch.class.getDeclaredField("halfmoveClock");
+        halfmoveClock.setAccessible(true);
+        halfmoveClock.setInt(pawnMoveMatch, 99);
+
+        pawnMoveMatch.performChessMove(new ChessPosition('a', 2), new ChessPosition('a', 3));
+
+        assertFalse(pawnMoveMatch.getFiftyMoveRule());
+
+        ChessMatch captureMatch = new ChessMatch();
+        captureMatch.performChessMove(new ChessPosition('e', 2), new ChessPosition('e', 4));
+        captureMatch.performChessMove(new ChessPosition('d', 7), new ChessPosition('d', 5));
+        halfmoveClock.setInt(captureMatch, 99);
+
+        captureMatch.performChessMove(new ChessPosition('e', 4), new ChessPosition('d', 5));
+
+        assertFalse(captureMatch.getFiftyMoveRule());
+    }
+
+    @Test
     void insufficientMaterialIsDetectedForKingsAndSameColorBishops() throws Exception {
         ChessMatch match = new ChessMatch();
         Board customBoard = new Board(8, 8);
