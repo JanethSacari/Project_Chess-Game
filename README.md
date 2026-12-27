@@ -114,6 +114,7 @@ Input: e7 e5  (Opponent move)
 - ✅ Stalemate detection and draw handling
 - ✅ Threefold repetition detection and draw handling
 - ✅ Insufficient material detection and draw handling
+- ✅ Automatic draw after 100 half-moves (50 moves per side) without a pawn move or capture
 - ✅ Castling, blocked when the king is in check or crosses/lands on an attacked square
 - ✅ En passant
 - ✅ Pawn promotion
