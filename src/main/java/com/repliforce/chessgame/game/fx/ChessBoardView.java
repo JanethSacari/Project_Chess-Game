@@ -5,6 +5,7 @@ import com.repliforce.chessgame.chess.Color;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
@@ -64,12 +65,27 @@ public class ChessBoardView extends BorderPane {
         setBottom(footer);
     }
 
+    private String getCoordinate(int row, int column) {
+        char file = (char) ('a' + column);
+        int rank = 8 - row;
+        return "" + file + rank;
+    }
+
     public void render(ChessPiece[][] pieces, boolean[][] possibleMoves, int selectedRow, int selectedColumn) {
         for (int row = 0; row < 8; row++) {
             for (int column = 0; column < 8; column++) {
                 Button square = squares[row][column];
                 ChessPiece piece = pieces[row][column];
                 square.setText(piece == null ? (possibleMoves[row][column] ? "•" : "") : piece.toString());
+
+                Label coordinate = new Label(getCoordinate(row, column));
+                coordinate.setStyle("-fx-font-size: 9px; -fx-font-weight: bold;"
+                        + " -fx-text-fill: " + (((row + column) % 2 == 0) ? "#5b6470" : "#d7dde4") + ";");
+                square.setGraphic(coordinate);
+                square.setContentDisplay(ContentDisplay.RIGHT);
+                square.setGraphicTextGap(2);
+                square.setAlignment(Pos.CENTER);
+                square.setTooltip(new javafx.scene.control.Tooltip(getCoordinate(row, column)));
 
                 String background = (row + column) % 2 == 0 ? LIGHT_SQUARE : DARK_SQUARE;
                 if (possibleMoves[row][column]) {
