@@ -58,6 +58,8 @@ class ChessFxUiTest {
             assertEquals("P", squareAt(board, 6, 4).getText());
             assertTrue(squareAt(board, 0, 0).getStyle().contains("#ffffff"));
             assertTrue(squareAt(board, 0, 1).getStyle().contains("#000000"));
+            assertEquals("a8", ((Label) squareAt(board, 0, 0).getGraphic()).getText());
+            assertEquals("h1", ((Label) squareAt(board, 7, 7).getGraphic()).getText());
 
             squareAt(board, 6, 4).fire();
             assertEquals(6, clickedRow.get());
