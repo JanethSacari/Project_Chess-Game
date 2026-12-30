@@ -13,7 +13,7 @@ An educational project implementing a **complete chess game** in Java, with supp
 - **Pawn promotion** - promote a pawn into four different piece types
 
 ✅ **Two interfaces for the same engine**
-- JavaFX graphical interface with square selection and possible-move highlighting
+- JavaFX graphical interface with square selection, visible chess coordinates, and possible-move highlighting
 - Terminal interface kept as an alternative
 
 ✅ **Professional Architecture**
