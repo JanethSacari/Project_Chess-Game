@@ -71,12 +71,28 @@ public class ChessBoardView extends BorderPane {
         return "" + file + rank;
     }
 
+    private String getUnicodePiece(ChessPiece piece) {
+        if (piece == null) {
+            return "";
+        }
+
+        boolean blue = piece.getColor() == Color.BLUE;
+        return switch (piece.toString()) {
+            case "K" -> blue ? "♔" : "♚";
+            case "Q" -> blue ? "♕" : "♛";
+            case "R" -> blue ? "♖" : "♜";
+            case "B" -> blue ? "♗" : "♝";
+            case "H", "N" -> blue ? "♘" : "♞";
+            default -> blue ? "♙" : "♟";
+        };
+    }
+
     public void render(ChessPiece[][] pieces, boolean[][] possibleMoves, int selectedRow, int selectedColumn) {
         for (int row = 0; row < 8; row++) {
             for (int column = 0; column < 8; column++) {
                 Button square = squares[row][column];
                 ChessPiece piece = pieces[row][column];
-                square.setText(piece == null ? (possibleMoves[row][column] ? "•" : "") : piece.toString());
+                square.setText(piece == null ? (possibleMoves[row][column] ? "•" : "") : getUnicodePiece(piece));
 
                 Label coordinate = new Label(getCoordinate(row, column));
                 coordinate.setStyle("-fx-font-size: 9px; -fx-font-weight: bold;"
@@ -99,7 +115,7 @@ public class ChessBoardView extends BorderPane {
                         : piece.getColor() == Color.BLUE ? "#1d4ed8" : "#b33939";
                 square.setStyle("-fx-background-color: " + background
                         + "; -fx-text-fill: " + pieceColor
-                        + "; -fx-font-size: 34px; -fx-font-weight: bold;"
+                        + "; -fx-font-size: 46px; -fx-font-weight: bold;"
                         + " -fx-background-radius: 0; -fx-border-radius: 0; -fx-padding: 0;");
             }
         }
