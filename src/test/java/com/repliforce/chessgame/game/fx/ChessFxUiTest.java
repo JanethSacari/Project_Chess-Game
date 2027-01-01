@@ -55,7 +55,7 @@ class ChessFxUiTest {
 
             GridPane board = (GridPane) view.getCenter();
             assertEquals(64, board.getChildren().size());
-            assertEquals("P", squareAt(board, 6, 4).getText());
+            assertEquals("♙", squareAt(board, 6, 4).getText());
             assertTrue(squareAt(board, 0, 0).getStyle().contains("#ffffff"));
             assertTrue(squareAt(board, 0, 1).getStyle().contains("#000000"));
             assertEquals("a8", ((Label) squareAt(board, 0, 0).getGraphic()).getText());
@@ -83,7 +83,7 @@ class ChessFxUiTest {
             assertTrue(squareAt(board, 4, 4).getStyle().contains("#a9c66e"));
 
             squareAt(board, 4, 4).fire();
-            assertEquals("P", squareAt(board, 4, 4).getText());
+            assertEquals("♙", squareAt(board, 4, 4).getText());
             assertEquals("", squareAt(board, 6, 4).getText());
             assertEquals("Turno 2 | Vez das vermelhas", statusLabel(view).getText());
         });
@@ -124,8 +124,8 @@ class ChessFxUiTest {
 
             assertEquals("Turno 1 | Vez das azuis", statusLabel(view).getText());
             assertTrue(capturedPieces.getText().contains("Azuis: []   Vermelhas: []"));
-            assertEquals("P", squareAt(board, 6, 4).getText());
-            assertEquals("P", squareAt(board, 1, 3).getText());
+            assertEquals("♙", squareAt(board, 6, 4).getText());
+            assertEquals("♟", squareAt(board, 1, 3).getText());
         });
     }
 
